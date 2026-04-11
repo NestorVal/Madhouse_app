@@ -9,6 +9,9 @@ import com.madhouse.madhouse_app.repo.ReservaRepository;
 import com.madhouse.madhouse_app.repo.ReservaServicioRepository;
 import com.madhouse.madhouse_app.repo.ServicioRepository;
 import com.madhouse.madhouse_app.repo.UsuarioRepository; // Importante
+
+import java.util.List;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
@@ -57,5 +60,19 @@ public class ReservaController { // Agrega esta anotación para indicar que es u
         }
 
         return nuevaReserva;  // Devolvemos la reserva completa (nuevaReserva), que incluye toda la información principal de la reserva (fecha, hora, cliente, barbero, etc.) y que ya está relacionada con los detalles (servicios) que se guardaron en la base de datos
+    }
+
+    // 1. Consultar reservas de un Cliente específico (Mis Reservas)
+    @GetMapping("/cliente/{clienteId}")
+    public List<Reserva> obtenerReservasPorCliente(@PathVariable Integer clienteId) {
+        // Llama al método que acabamos de crear en el repositorio
+        return reservaRepository.findByCliente_IdUsuario(clienteId);
+    }
+
+    // 2. Consultar servicios asignados a un Barbero específico (Mis Servicios)
+    @GetMapping("/barbero/{barberoId}")
+    public List<Reserva> obtenerReservasPorBarbero(@PathVariable Integer barberoId) {
+        // Llama al método que acabamos de crear en el repositorio
+        return reservaRepository.findByBarbero_IdUsuario(barberoId);
     }
 }

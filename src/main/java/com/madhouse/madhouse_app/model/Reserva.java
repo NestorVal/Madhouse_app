@@ -2,7 +2,11 @@ package com.madhouse.madhouse_app.model;
 
 import jakarta.persistence.*;
 import java.time.LocalDate;
-import java.sql.Time;
+import java.time.LocalTime;
+
+import org.springframework.cglib.core.Local;
+
+import com.fasterxml.jackson.annotation.JsonFormat;
 
 @Entity
 @Table(name = "reserva")
@@ -16,8 +20,9 @@ public class Reserva {
     @Column(name = "fecha")
     private LocalDate fecha;
 
+    @JsonFormat(pattern = "HH:mm")
     @Column(name = "hora")
-    private Time hora;
+    private LocalTime hora;
 
     @Column(name = "valor")
     private Double valor;
@@ -49,11 +54,11 @@ public class Reserva {
         this.fecha = fecha;
     }
 
-    public Time getHora() {
+    public LocalTime getHora() {
         return hora;
     }
 
-    public void setHora(Time hora) {
+    public void setHora(LocalTime hora) {
         this.hora = hora;
     }
 
